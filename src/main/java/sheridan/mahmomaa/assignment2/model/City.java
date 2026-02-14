@@ -36,4 +36,3 @@ public class City {
     public long getPopulation() { return population; }
     public void setPopulation(long population) { this.population = population; }
 }
-

@@ -1,4 +1,4 @@
-package sheridan.mahmomaa.assingment2;
+package sheridan.mahmomaa.assignment2;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

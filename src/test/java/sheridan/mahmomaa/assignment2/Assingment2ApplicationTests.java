@@ -1,4 +1,4 @@
-package sheridan.mahmomaa.assingment2;
+package sheridan.mahmomaa.assignment2;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
