@@ -1,5 +1,7 @@
 package sheridan.mahmomaa.assignment2.loader;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -27,8 +29,24 @@ public class DataLoader implements CommandLineRunner {
             System.out.println("cities.json not found!");
             return;
         }
-        List<City> cities = Arrays.asList(mapper.readValue(is, City[].class));
+
+        // Read the root JSON object
+        JsonNode root = mapper.readTree(is);
+
+        // Extract the "cities" array
+        JsonNode citiesNode = root.get("cities");
+        if (citiesNode == null || !citiesNode.isArray()) {
+            System.out.println("Invalid JSON format: 'cities' array missing");
+            return;
+        }
+
+        // Convert JSON array to City[]
+        City[] cityArray = mapper.treeToValue(citiesNode, City[].class);
+
+        // Save to database
+        List<City> cities = Arrays.asList(cityArray);
         repo.saveAll(cities);
+
         System.out.println("Loaded " + cities.size() + " cities");
     }
 }

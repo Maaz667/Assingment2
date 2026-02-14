@@ -6,7 +6,7 @@ plugins {
 
 group = "sheridan.mahmomaa"
 version = "0.0.1-SNAPSHOT"
-description = "Assingment2"
+description = "Assignment2"
 
 java {
     toolchain {
@@ -25,14 +25,28 @@ repositories {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-h2console")
+    // Spring Boot + JPA + REST
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-data-rest")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
-    compileOnly("org.projectlombok:lombok")
-    developmentOnly("org.springframework.boot:spring-boot-devtools")
+
+    // H2 Console
+    implementation("org.springframework.boot:spring-boot-h2console")
+
+    // JSON Mapper (REQUIRED for ObjectMapper)
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+
+    // Database
     runtimeOnly("com.h2database:h2")
+
+    // Lombok (optional)
+    compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
+
+    // Dev tools
+    developmentOnly("org.springframework.boot:spring-boot-devtools")
+
+    // Tests
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
     testImplementation("org.springframework.boot:spring-boot-starter-data-rest-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -42,3 +56,4 @@ dependencies {
 tasks.withType<Test> {
     useJUnitPlatform()
 }
+
